@@ -1,0 +1,172 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-crimson: var(--crimson);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --ink: oklch(0.12 0.01 40);
+  --background: oklch(0.1 0.008 40);
+  --foreground: oklch(0.96 0.015 85);
+  --card: oklch(0.13 0.01 40);
+  --card-foreground: oklch(0.96 0.015 85);
+  --popover: oklch(0.13 0.01 40);
+  --popover-foreground: oklch(0.96 0.015 85);
+  --primary: oklch(0.78 0.14 82);
+  --primary-foreground: oklch(0.12 0.01 40);
+  --secondary: oklch(0.18 0.01 40);
+  --secondary-foreground: oklch(0.96 0.015 85);
+  --muted: oklch(0.18 0.01 40);
+  --muted-foreground: oklch(0.72 0.02 80);
+  --accent: oklch(0.42 0.16 25);
+  --accent-foreground: oklch(0.96 0.015 85);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.24 0.02 60 / 60%);
+  --input: oklch(0.22 0.02 60);
+  --ring: oklch(0.78 0.14 82);
+
+  --gold: oklch(0.82 0.14 82);
+  --gold-soft: oklch(0.68 0.1 80);
+  --crimson: oklch(0.38 0.18 25);
+  --cream: oklch(0.96 0.02 85);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.14 82), oklch(0.62 0.12 60));
+  --gradient-dark: linear-gradient(180deg, oklch(0.1 0.008 40) 0%, oklch(0.08 0.005 40) 100%);
+  --shadow-gold: 0 20px 60px -20px oklch(0.78 0.14 82 / 0.35);
+  --shadow-deep: 0 30px 80px -30px oklch(0 0 0 / 0.8);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--gradient-dark);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility text-gold {
+  color: var(--gold);
+}
+@utility bg-gold {
+  background-color: var(--gold);
+}
+@utility gold-gradient-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility gold-divider {
+  height: 1px;
+  width: 4rem;
+  background: var(--gradient-gold);
+  display: inline-block;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  background: var(--gradient-gold);
+  color: var(--primary-foreground);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  box-shadow: var(--shadow-gold);
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+}
+
+@utility btn-primary-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.25rem;
+  background: var(--gradient-gold);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  &:hover {
+    background: var(--gold);
+    color: var(--primary-foreground);
+    border-color: var(--gold);
+  }
+}
