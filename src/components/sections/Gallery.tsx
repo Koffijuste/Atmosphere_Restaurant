@@ -32,13 +32,13 @@ export function Gallery() {
 
   return (
     <Section id="galerie" eyebrow="En images" title="Notre univers">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {GALLERY.map((g, i) => (
           <Reveal key={g.alt} delay={i * 0.05}>
             <button
               onClick={() => setLightboxIndex(i)}
               className={`relative block w-full overflow-hidden rounded-sm aspect-square ${
-                g.featured ? "sm:col-span-2 sm:row-span-2 md:col-span-2 md:row-span-2" : ""
+                g.featured ? "sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2" : ""
               }`}
               aria-label={`Agrandir : ${g.alt}`}
             >
