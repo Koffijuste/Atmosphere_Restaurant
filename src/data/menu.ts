@@ -1,168 +1,57 @@
 import { IMG } from "@/config/images";
 
-export type DishCategory = {
-  id: string;
-  label: string;
-};
+/**
+ * Catégories + plats. Les libellés visibles (FR/EN/JA) sont pilotés
+ * par i18n. Ce fichier ne garde que les **ids** (utilisés comme
+ * discriminateur), les chemins d'image, l'ordre et l'association
+ * plat → catégorie.
+ *
+ * L'ordre des plats dans `DISHES` doit rester aligné avec
+ * `i18n/translations.ts` → `dishes` dans chaque locale.
+ */
+export type DishCategoryId =
+  "entrees" | "sushis" | "plats" | "risottos" | "grillades" | "desserts" | "cocktails" | "boissons";
 
-export type Dish = {
-  name: string;
-  desc: string;
-  price: string;
-  img: string;
-  cat: string;
-};
+export type DishCategory = { id: DishCategoryId };
 
-export const MENU_CATEGORIES: DishCategory[] = [
-  { id: "entrees", label: "Entrées" },
-  { id: "sushis", label: "Sushis" },
-  { id: "plats", label: "Plats" },
-  { id: "risottos", label: "Risottos" },
-  { id: "grillades", label: "Grillades" },
-  { id: "desserts", label: "Desserts" },
-  { id: "cocktails", label: "Cocktails" },
-  { id: "boissons", label: "Boissons" },
+// Ordre canonique des catégories — aligné avec i18n.dishCategories
+export const DISH_CATEGORIES: DishCategory[] = [
+  { id: "entrees" },
+  { id: "sushis" },
+  { id: "plats" },
+  { id: "risottos" },
+  { id: "grillades" },
+  { id: "desserts" },
+  { id: "cocktails" },
+  { id: "boissons" },
 ];
 
+export type Dish = {
+  cat: DishCategoryId;
+  /** Index dans le tableau `dishes` de chaque locale. */
+  index: number;
+  img: string;
+};
+
 export const DISHES: Dish[] = [
-  {
-    cat: "entrees",
-    name: "Gyoza Signature",
-    desc: "Raviolis japonais croustillants, sauce ponzu maison",
-    price: "6 500 F",
-    img: IMG.dishes.entree,
-  },
-  {
-    cat: "entrees",
-    name: "Tataki de Thon",
-    desc: "Thon rouge saisi, sésame, wasabi frais",
-    price: "9 500 F",
-    img: IMG.dishes.sushi,
-  },
-  {
-    cat: "entrees",
-    name: "Rouleaux de Printemps",
-    desc: "Crevettes, mangue, herbes fraîches",
-    price: "5 000 F",
-    img: IMG.dishes.entree,
-  },
-  {
-    cat: "sushis",
-    name: "Plateau Atmosphere",
-    desc: "16 pièces : nigiri, maki, sashimi",
-    price: "22 000 F",
-    img: IMG.dishes.sushi,
-  },
-  {
-    cat: "sushis",
-    name: "Dragon Roll",
-    desc: "Anguille, avocat, tobiko, sauce unagi",
-    price: "12 500 F",
-    img: IMG.dishes.sushi,
-  },
-  {
-    cat: "sushis",
-    name: "California Deluxe",
-    desc: "Saumon, avocat, crabe, tobiko d'or",
-    price: "9 800 F",
-    img: IMG.dishes.sushi,
-  },
-  {
-    cat: "plats",
-    name: "Pad Thaï Royal",
-    desc: "Nouilles de riz sautées, crevettes, poulet",
-    price: "11 500 F",
-    img: IMG.dishes.grill,
-  },
-  {
-    cat: "plats",
-    name: "Curry Massaman",
-    desc: "Bœuf mijoté, lait de coco, cacahuètes",
-    price: "13 000 F",
-    img: IMG.dishes.grill,
-  },
-  {
-    cat: "risottos",
-    name: "Risotto Truffe & Or",
-    desc: "Riz arborio, crème de truffe, feuilles d'or",
-    price: "16 500 F",
-    img: IMG.dishes.risotto,
-  },
-  {
-    cat: "risottos",
-    name: "Risotto aux Fruits de Mer",
-    desc: "Crevettes, calamars, safran de Kashmir",
-    price: "14 500 F",
-    img: IMG.dishes.risotto,
-  },
-  {
-    cat: "grillades",
-    name: "Wagyu A5 Teppanyaki",
-    desc: "Bœuf wagyu grillé, sauce yakiniku",
-    price: "38 000 F",
-    img: IMG.dishes.grill,
-  },
-  {
-    cat: "grillades",
-    name: "Black Cod Miso",
-    desc: "Cabillaud noir mariné 48h au miso",
-    price: "22 000 F",
-    img: IMG.dishes.grill,
-  },
-  {
-    cat: "desserts",
-    name: "Moelleux au Chocolat",
-    desc: "Cœur coulant, glace vanille de Madagascar",
-    price: "5 500 F",
-    img: IMG.dishes.dessert,
-  },
-  {
-    cat: "desserts",
-    name: "Cookie Fait Maison",
-    desc: "Cookie tiède, pépites de chocolat noir 70%",
-    price: "3 500 F",
-    img: IMG.dishes.cookie,
-  },
-  {
-    cat: "desserts",
-    name: "Matcha Cheesecake",
-    desc: "Thé matcha bio, biscuit sablé",
-    price: "4 500 F",
-    img: IMG.dishes.dessert,
-  },
-  {
-    cat: "cocktails",
-    name: "Atmosphere Signature",
-    desc: "Gin, yuzu, fumée de bois de cerisier",
-    price: "6 500 F",
-    img: IMG.dishes.cocktail,
-  },
-  {
-    cat: "cocktails",
-    name: "Golden Sakura",
-    desc: "Champagne, saké, feuille d'or",
-    price: "8 500 F",
-    img: IMG.dishes.cocktail,
-  },
-  {
-    cat: "cocktails",
-    name: "Marseille Sunset",
-    desc: "Rhum, passion, gingembre, lime",
-    price: "5 500 F",
-    img: IMG.dishes.cocktail,
-  },
-  {
-    cat: "boissons",
-    name: "Thé Matcha Cérémonie",
-    desc: "Matcha bio d'Uji, préparation traditionnelle",
-    price: "3 500 F",
-    img: IMG.dishes.cookie,
-  },
-  {
-    cat: "boissons",
-    name: "Saké Junmai Premium",
-    desc: "Saké japonais servi frais, 30cl",
-    price: "12 000 F",
-    img: IMG.dishes.cocktail,
-  },
+  { cat: "entrees", index: 0, img: IMG.dishes.entree }, // Gyoza
+  { cat: "entrees", index: 1, img: IMG.dishes.sushi }, // Tataki Thon
+  { cat: "entrees", index: 2, img: IMG.dishes.entree }, // Rouleaux de Printemps
+  { cat: "sushis", index: 3, img: IMG.dishes.sushi }, // Plateau Atmosphere
+  { cat: "sushis", index: 4, img: IMG.dishes.sushi }, // Dragon Roll
+  { cat: "sushis", index: 5, img: IMG.dishes.sushi }, // California Deluxe
+  { cat: "plats", index: 6, img: IMG.dishes.grill }, // Pad Thaï
+  { cat: "plats", index: 7, img: IMG.dishes.grill }, // Curry Massaman
+  { cat: "risottos", index: 8, img: IMG.dishes.risotto }, // Risotto Truffe
+  { cat: "risottos", index: 9, img: IMG.dishes.risotto }, // Risotto Fruits de Mer
+  { cat: "grillades", index: 10, img: IMG.dishes.grill }, // Wagyu A5
+  { cat: "grillades", index: 11, img: IMG.dishes.grill }, // Black Cod Miso
+  { cat: "desserts", index: 12, img: IMG.dishes.dessert }, // Moelleux
+  { cat: "desserts", index: 13, img: IMG.dishes.cookie }, // Cookie
+  { cat: "desserts", index: 14, img: IMG.dishes.dessert }, // Matcha Cheesecake
+  { cat: "cocktails", index: 15, img: IMG.dishes.cocktail }, // Atmosphere Signature
+  { cat: "cocktails", index: 16, img: IMG.dishes.cocktail }, // Golden Sakura
+  { cat: "cocktails", index: 17, img: IMG.dishes.cocktail }, // Marseille Sunset
+  { cat: "boissons", index: 18, img: IMG.dishes.cookie }, // Matcha
+  { cat: "boissons", index: 19, img: IMG.dishes.cocktail }, // Saké
 ];

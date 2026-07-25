@@ -18,8 +18,13 @@ declare global {
   }
 }
 
-export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
+export function reportLovableError(
+  error: unknown,
+  context: Record<string, unknown> = {},
+  options: LovableErrorOptions = {},
+) {
   if (typeof window === "undefined") return;
+  const { mechanism = "react_error_boundary", handled = false, severity = "error" } = options;
   window.__lovableEvents?.captureException?.(
     error,
     {
@@ -27,10 +32,6 @@ export function reportLovableError(error: unknown, context: Record<string, unkno
       route: window.location.pathname,
       ...context,
     },
-    {
-      mechanism: "react_error_boundary",
-      handled: false,
-      severity: "error",
-    },
+    { mechanism, handled, severity },
   );
 }

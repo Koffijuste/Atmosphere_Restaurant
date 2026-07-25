@@ -1,12 +1,14 @@
 import { CONTACT } from "@/config/site";
+import { useT } from "@/i18n/LanguageContext";
 
 export function WhatsAppFloat() {
+  const t = useT();
   return (
     <a
       href={CONTACT.social.whatsappLink}
       target="_blank"
       rel="noreferrer"
-      aria-label="Nous contacter sur WhatsApp"
+      aria-label={t.whatsappFloat.aria}
       className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[var(--shadow-gold)] transition hover:scale-110"
     >
       <svg viewBox="0 0 24 24" width={26} height={26} fill="currentColor" aria-hidden="true">

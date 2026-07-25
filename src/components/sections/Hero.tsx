@@ -1,16 +1,19 @@
 import { motion } from "framer-motion";
 import { IMG } from "@/config/images";
-import { SITE } from "@/config/site";
+import { useT } from "@/i18n/LanguageContext";
+import { Picture } from "@/components/ui/Picture";
 
 export function Hero() {
+  const t = useT();
   return (
     <section id="accueil" className="relative h-screen w-full overflow-hidden">
       <div className="absolute inset-0">
-        <img
-          src={IMG.hero}
-          alt="Salle du Restaurant Atmosphere Abidjan"
+        <Picture
+          fallbackSrc={IMG.hero}
+          alt={`Salle du ${t.site.name} ${t.site.city}`}
           width={1920}
           height={1280}
+          sizes="100vw"
           fetchPriority="high"
           loading="eager"
           decoding="async"
@@ -26,7 +29,7 @@ export function Hero() {
           className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold"
         >
           <span className="gold-divider" aria-hidden="true" />
-          {SITE.tagline}
+          {t.hero.tagline}
           <span className="gold-divider" aria-hidden="true" />
         </motion.p>
         <motion.h1
@@ -35,8 +38,9 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.4 }}
           className="max-w-4xl text-4xl font-light leading-[1.05] sm:text-5xl md:text-7xl"
         >
-          Une expérience culinaire <span className="italic gold-gradient-text">d'exception</span> à
-          Abidjan
+          {t.hero.titleLead}
+          <span className="italic gold-gradient-text">{t.hero.titleAccent}</span>
+          {t.hero.titleTail}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -44,7 +48,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.7 }}
           className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg"
         >
-          Découvrez une cuisine fusion asiatique raffinée dans une ambiance élégante et conviviale.
+          {t.hero.subtitle}
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -53,10 +57,10 @@ export function Hero() {
           className="mt-10 flex flex-col gap-3 sm:flex-row"
         >
           <a href="#reservation" className="btn-primary">
-            Réserver une table
+            {t.hero.bookCta}
           </a>
           <a href="#menu" className="btn-ghost">
-            Découvrir le menu
+            {t.hero.menuCta}
           </a>
         </motion.div>
       </div>
@@ -66,7 +70,7 @@ export function Hero() {
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-xs uppercase tracking-widest text-muted-foreground"
         aria-hidden="true"
       >
-        Défiler
+        {t.hero.scroll}
       </motion.div>
     </section>
   );
